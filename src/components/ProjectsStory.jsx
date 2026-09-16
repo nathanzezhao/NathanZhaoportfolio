@@ -29,20 +29,20 @@ const PROJECTS = [
     dates: 'May 2026 - Present',
   },
   {
+    name: 'Dew',
+    kicker: 'Financial Spending Management App - Pivot Hacks 2026',
+    copy: "A financial tracker app made for university students to decrease bad spending. A tree that either wilts or flourishes based off of your financial choices, E2E UI designed for in and out user experience, with damage/improvement visuals built through L-systems and Snowflake's Cortex API. A FastAPI backend with SSE-streamed voice input via Web Speech API and a dual-store adapter for switching between a local JSON and live Snowflake tables. Runs a 5,000-path Monte Carlo simulation in Snowflake's Snowpark using Nasdaq data from Snowflake's Marketplace to determine the long-term opportunity cost of a purchase.",
+    links: ['React 19/Typescript', 'Snowflake (Snowpark, Cortex, Markeplace)', 'Python', 'FastAPI', 'Vite'],
+    github: 'https://github.com/brianhzh/Dew',
+    dates: 'Sep 2026',
+  },
+  {
     name: 'Flight-Scrape',
     kicker: 'Airline Comparisons and Statistics - China Eastern',
     copy: "A tool that scrapes flight prices/times for Canada↔Asia routes (built specifically for a China Eastern manager comparing fares) and shows them side-by-side, so nobody has to check each airline's site by hand.",
-    links: ['HTML/CSS/JavaScript (Vanilla Chart.js + SheetJS)', 'Python', 'SQL', ],
+    links: ['HTML/CSS/JavaScript (Vanilla Chart.js + SheetJS)', 'Python', 'SQL' ],
     github: 'https://github.com/nathanzezhao/flight-scrape',
     dates: 'Jul 2026 - Sep 2026',
-  },
-  {
-    name: 'Mr. Interviewer',
-    kicker: 'Virtual Mock Interviewer',
-    copy: 'Virtual mock interviewer that spans across several industries, from tech to healthcare. Gives advice based on user input, and offers a rating based on words matched: similar to an ATS system.',
-    links: ['HTML/CSS/JavaScript'],
-    github: 'https://github.com/nathanzezhao/mrinterviewer',
-    dates: 'Apr 2026 - May 2026',
   },
 ];
 
