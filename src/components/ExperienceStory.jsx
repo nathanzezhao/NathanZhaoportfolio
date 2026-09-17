@@ -24,7 +24,7 @@ const SECTIONS = [
         bullets: [
           'Building and co-developing an internal assistant tool using React, Typescript, Python, and FastAPI to streamline cross-team workflows within the UW CUBE executive team.',
           'Integrating LLM based pipelines along with user-tested prototypes to optimize E2E processes.',
-          'Collaborating with team members using git branching strategies and unique agile workflows to ensure progress within alloted sprints.',
+          'Collaborating with team members using git branching strategies and unique agile workflows to ensure progress within allotted sprints.',
         ]
       }
     ],
