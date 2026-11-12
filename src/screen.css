@@ -46,6 +46,18 @@
   font-display: swap;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Stop iOS / Android from auto-inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html, body, #root {
   margin: 0;
   width: 100%;
@@ -53,4 +65,69 @@ html, body, #root {
   background: #fff;
   font-family: 'Clash Display', sans-serif;
   font-weight: 400;
+}
+
+/* Track the *dynamic* viewport on mobile so the scene always fills the
+   screen as the browser chrome collapses/expands. Falls back to 100%. */
+@supports (height: 100dvh) {
+  html, body, #root {
+    height: 100dvh;
+  }
+}
+
+html, body {
+  overflow: hidden;
+  /* No rubber-band / pull-to-refresh on the single-screen scene. */
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Keeps pan + pinch-zoom but removes the 300ms double-tap delay. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Thin, unobtrusive scrollbars on Windows / Linux where they are opaque. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 46, 52, 0.28) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(42, 46, 52, 0.28);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

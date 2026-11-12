@@ -4,3 +4,11 @@
   height: 100%;
   overflow: hidden;
 }
+
+/* Static stand-in when WebGL2 is unavailable, tuned to the frost palette. */
+.molten-metal-container.is-fallback {
+  background:
+    radial-gradient(120% 90% at 20% 15%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 80% at 85% 80%, rgba(201, 206, 214, 0.9) 0%, rgba(201, 206, 214, 0) 60%),
+    linear-gradient(160deg, #c9ced6 0%, #8d929b 50%, #6e737c 100%);
+}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import './ExperienceStory.css';
 
 const SECTIONS = [
@@ -11,20 +11,20 @@ const SECTIONS = [
         title: 'Software Engineering Intern',
         company: 'Flock Social',
         bullets: [
-          'Collaborated on front-end feature development by writing reusable components using Typescript and React.js to improve user interface and overall user experience, and pushed almost 10 new usable features to production based through consistent demand.',
-          'Participated in team sprints and pairs to optimize code and improve website durability in an agile work environment, while troubleshooting in end-to-end production for optimization.',
-          'Co-managed an agile program consisting of two-week sprints and pairs to increase user on-boarding traffic and saw a 32% increase in web to app user traffic.',
+          'Collaborated on front-end feature development by writing reusable components using TypeScript and React.js to improve the user interface and overall user experience, and pushed almost 10 new features to production based on consistent demand.',
+          'Participated in team sprints and pair programming to optimize code and improve website durability in an agile work environment, while troubleshooting end-to-end in production.',
+          'Co-managed an agile program consisting of two-week sprints and pairs to increase user onboarding traffic, and saw a 32% increase in web-to-app user traffic.',
         ],
       },
       {
 
-        dates: 'Sep 2026 - Present',
+        dates: 'Sep 2026 — Present',
         title: 'Software Developer',
         company: 'UW CUBE',
         bullets: [
-          'Building and co-developing an internal assistant tool using React, Typescript, Python, and FastAPI to streamline cross-team workflows within the UW CUBE executive team.',
-          'Integrating LLM based pipelines along with user-tested prototypes to optimize E2E processes.',
-          'Collaborating with team members using git branching strategies and unique agile workflows to ensure progress within allotted sprints.',
+          'Building and co-developing an internal assistant tool using React, TypeScript, Python, and FastAPI to streamline cross-team workflows within the UW CUBE executive team.',
+          'Integrating LLM-based pipelines along with user-tested prototypes to optimize E2E processes.',
+          'Collaborating with team members using Git branching strategies and unique agile workflows to ensure progress within allotted sprints.',
         ]
       }
     ],
@@ -40,12 +40,12 @@ const SECTIONS = [
        
         dates: 'Sep 2026 — Present',
         title: 'Director of Internals',
-        company: "University of Waterloo Chinese Student's Association",
+        company: "University of Waterloo Chinese Students' Association",
         bullets: [
-          'Optimizing and structuring the internal networks of UWCSA totaling over 750 members and alumni',
+          'Optimizing and structuring the internal networks of UWCSA, totaling over 750 members and alumni.',
           'Managing and coordinating internal and external club term projects, utilizing four separate teams (Events, Marketing, Sponsorship, Finance) to execute large campus-scale events for students.',
           'Leading weekly recap meetings to rebase teams and roles, while analyzing information gathered from internal members to optimize internal structuring.',
-          'Prev. Events Executive (Jan 2026 - Apr 2026)',
+          'Previously Events Executive (Jan 2026 — Apr 2026).',
         ],
       },
       {
@@ -64,13 +64,44 @@ const SECTIONS = [
 
 function RoleItem({ role }) {
   const hasBullets = role.bullets.length > 0;
+  // Hover reveals the bullets on desktop; on touch (and keyboard) the
+  // whole row toggles them instead.
+  const [open, setOpen] = useState(false);
+  const toggle = () => {
+    if (hasBullets) setOpen(v => !v);
+  };
 
   return (
-    <li className="experience-item">
+    <li
+      className={`experience-item${open ? ' is-open' : ''}`}
+      tabIndex={hasBullets ? 0 : undefined}
+      role={hasBullets ? 'button' : undefined}
+      aria-expanded={hasBullets ? open : undefined}
+      onClick={toggle}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      }}
+    >
       <span className="experience-item__dot" aria-hidden="true" />
       <div className="experience-item__meta">
         <span className="experience-item__dates">{role.dates}</span>
-        <span className="experience-item__index">{role.id}</span>
+        {hasBullets ? (
+          <span className="experience-item__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 9.5 12 15.5l6-6"
+              />
+            </svg>
+          </span>
+        ) : null}
       </div>
       <h3 className="experience-item__title">{role.title}</h3>
       <p className="experience-item__company">{role.company}</p>
@@ -112,7 +143,7 @@ export default function ExperienceStory({ closing, onDismiss }) {
             <h2 className="experience-section__label">{section.label}</h2>
             <ol className="experience-list">
               {section.roles.map(role => (
-                <RoleItem key={role.id} role={role} />
+                <RoleItem key={`${role.company}-${role.title}`} role={role} />
               ))}
             </ol>
           </section>

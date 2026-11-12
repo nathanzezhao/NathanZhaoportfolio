@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 32px;
+  padding: clamp(16px, 5vh, 48px) clamp(16px, 4vw, 32px);
   pointer-events: auto;
   cursor: pointer;
   animation: experience-in 0.35s ease;
@@ -26,7 +26,10 @@
   z-index: 1;
   width: min(100%, 820px);
   max-height: min(86vh, 820px);
-  overflow: auto;
+  max-height: min(86dvh, 820px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 44px 52px 48px 56px;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.82);
@@ -77,16 +80,69 @@
 .experience-item {
   position: relative;
   padding: 0 0 28px 36px;
+  outline: none;
   transition: padding-bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-item[role='button'] {
+  cursor: pointer;
+}
+
+.experience-item:focus-visible .experience-item__title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(42, 46, 52, 0.4);
 }
 
 .experience-item:last-child {
   padding-bottom: 0;
 }
 
-.experience-item:last-child:hover,
-.experience-item:last-child:focus-within {
+.experience-item:last-child.is-open {
   padding-bottom: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-item:last-child:hover {
+    padding-bottom: 8px;
+  }
+}
+
+.experience-item__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 999px;
+  color: #8a9098;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
+.experience-item__chevron svg {
+  width: 16px;
+  height: 16px;
+}
+
+.experience-item.is-open .experience-item__chevron {
+  transform: rotate(180deg);
+  color: #2a2e34;
+}
+
+/* On hover-capable devices the row reveals itself on hover, so the
+   chevron is only a hint for touch / keyboard users. */
+@media (hover: hover) and (pointer: fine) {
+  .experience-item__chevron {
+    opacity: 0.55;
+  }
+
+  .experience-item:hover .experience-item__chevron {
+    transform: rotate(180deg);
+    color: #2a2e34;
+  }
 }
 
 .experience-item__dot {
@@ -104,12 +160,22 @@
     box-shadow 0.28s ease;
 }
 
-.experience-item:hover .experience-item__dot {
+.experience-item.is-open .experience-item__dot {
   background: #2a2e34;
   transform: scale(1.15);
   box-shadow:
     0 0 0 4px rgba(255, 255, 255, 0.85),
     0 0 10px rgba(42, 46, 52, 0.28);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-item:hover .experience-item__dot {
+    background: #2a2e34;
+    transform: scale(1.15);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.85),
+      0 0 10px rgba(42, 46, 52, 0.28);
+  }
 }
 
 .experience-item__meta {
@@ -162,9 +228,14 @@
   transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.experience-item:hover .experience-item__body,
-.experience-item:focus-within .experience-item__body {
+.experience-item.is-open .experience-item__body {
   grid-template-rows: 1fr;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .experience-item:hover .experience-item__body {
+    grid-template-rows: 1fr;
+  }
 }
 
 .experience-item__clip {
@@ -230,11 +301,59 @@
 }
 
 @media (max-width: 700px) {
+  .experience-story {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px))
+      calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  }
+
   .experience-tab {
-    padding: 28px 22px 24px 28px;
+    max-height: 100%;
+    padding: 24px 18px 22px 22px;
+    border-radius: 18px;
+  }
+
+  .experience-section + .experience-section {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .experience-section__label {
+    margin-bottom: 14px;
   }
 
   .experience-item {
-    padding-left: 28px;
+    padding: 0 0 22px 26px;
+  }
+
+  .experience-item__title {
+    font-size: 20px;
+  }
+
+  .experience-item__company {
+    font-size: 14px;
+  }
+
+  .experience-item__meta {
+    margin-bottom: 6px;
+  }
+
+  .experience-item__bullets {
+    padding: 10px 0 12px;
+  }
+
+  .experience-item__bullets li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-height: 520px) {
+  .experience-story {
+    padding: 10px 16px;
+  }
+
+  .experience-tab {
+    max-height: 100%;
+    padding: 20px 24px 20px 28px;
   }
 }

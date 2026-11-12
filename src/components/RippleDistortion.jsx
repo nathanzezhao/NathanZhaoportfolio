@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Geometry, Triangle, Texture, RenderTarget } from 'ogl';
+import { getRenderDpr } from '../lib/renderDpr.js';
 import './RippleDistortion.css';
 
 const MAX_WAVES = 100;
@@ -192,11 +193,18 @@ const RippleDistortion = ({
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const renderer = new Renderer({
-      alpha: false,
-      antialias: false,
-      dpr: Math.min(window.devicePixelRatio || 1, 2)
-    });
+    let renderer;
+    try {
+      renderer = new Renderer({
+        alpha: false,
+        antialias: false,
+        dpr: getRenderDpr(2)
+      });
+    } catch {
+      renderer = null;
+    }
+    // No WebGL at all: skip the effect and let the layer underneath show.
+    if (!renderer || !renderer.gl) return undefined;
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 1);
     const canvas = gl.canvas;
@@ -464,13 +472,14 @@ const RippleDistortion = ({
 
     const grabBackground = () => {
       const bg = mount.parentElement?.querySelector('.molten-metal-container canvas');
-      if (!bg || bg.width < 2 || bg.height < 2) return;
+      if (!bg || bg.width < 2 || bg.height < 2) return false;
       imageTexture.image = bg;
       imageTexture.flipY = false;
       imageTexture.needsUpdate = true;
       imageTexture.update();
       lockTexture(imageTexture);
       compositeUniforms.uTextureSize.value = [bg.width, bg.height];
+      return true;
     };
 
     const loop = now => {
@@ -510,7 +519,15 @@ const RippleDistortion = ({
       geometry.attributes.iScale.needsUpdate = true;
       geometry.attributes.iOpacity.needsUpdate = true;
 
-      grabBackground();
+      const hasBackground = grabBackground();
+      // With no image source and no live background canvas (e.g. the molten
+      // layer fell back to CSS), the composite would paint solid white over
+      // everything, so hide this layer instead of covering the scene.
+      const hidden = !hasBackground && !src;
+      const nextVisibility = hidden ? 'hidden' : '';
+      if (canvas.style.visibility !== nextVisibility) canvas.style.visibility = nextVisibility;
+      if (hidden) return;
+
       renderer.render({ scene: waveMesh, target: displacementTarget, clear: true });
       renderer.render({ scene: compositeMesh });
       updateFolderShadow();

@@ -31,27 +31,24 @@
   pointer-events: none;
 }
 
+.page-swap__stage {
+  --cs-dx: 60px;
+  --cs-dy: 70px;
+  --cs-scale: 1;
+}
+
+/* Cards fan toward +x / -y, so shift the stack back by one step to keep
+   the visual centre of the fan in the middle of the screen. The card
+   geometry itself is sized to the viewport in PageSwap.jsx. */
 .page-swap .card-swap-container {
   position: absolute;
   left: 50%;
   top: 50%;
   right: auto;
   bottom: auto;
-  transform: translate(calc(-50% - 60px), calc(-50% + 70px));
+  transform: translate(calc(-50% - var(--cs-dx)), calc(-50% + var(--cs-dy)));
   transform-origin: center center;
   pointer-events: auto;
-}
-
-@media (max-width: 768px) {
-  .page-swap .card-swap-container {
-    transform: translate(calc(-50% - 45px), calc(-50% + 52px)) scale(0.75);
-  }
-}
-
-@media (max-width: 480px) {
-  .page-swap .card-swap-container {
-    transform: translate(calc(-50% - 33px), calc(-50% + 38px)) scale(0.55);
-  }
 }
 
 .swap-card {
@@ -72,18 +69,25 @@
     border-color 0.22s ease;
 }
 
-.page-swap .card-swap-container:hover .swap-card {
-  opacity: 0.38;
-  filter: brightness(0.78);
-}
+/* Dim-the-others hover only where hover is real; on touch it would latch. */
+@media (hover: hover) and (pointer: fine) {
+  .page-swap .card-swap-container:hover .swap-card {
+    opacity: 0.38;
+    filter: brightness(0.78);
+  }
 
-.page-swap .card-swap-container:hover .swap-card:hover {
-  opacity: 1;
-  filter: brightness(1.06);
-  border-color: rgba(255, 255, 255, 1) !important;
-  box-shadow:
-    0 22px 52px rgba(18, 20, 24, 0.34),
-    0 0 0 1px rgba(255, 255, 255, 0.9);
+  .page-swap .card-swap-container:hover .swap-card:hover {
+    opacity: 1;
+    filter: brightness(1.06);
+    border-color: rgba(255, 255, 255, 1) !important;
+    box-shadow:
+      0 22px 52px rgba(18, 20, 24, 0.34),
+      0 0 0 1px rgba(255, 255, 255, 0.9);
+  }
+
+  .swap-card__header:hover {
+    background: rgba(255, 255, 255, 0.78);
+  }
 }
 
 .swap-card__header {
@@ -91,12 +95,14 @@
   flex-shrink: 0;
   width: 100%;
   margin: 0;
-  padding: 16px 20px;
+  /* Header is the tap target, scaled with the card but never below ~44px. */
+  padding: calc(16px * var(--cs-scale, 1)) calc(20px * var(--cs-scale, 1));
+  min-height: 44px;
   border: 0;
   border-bottom: 1px solid rgba(42, 46, 52, 0.1);
   background: rgba(255, 255, 255, 0.42);
   font-family: 'Clash Display', sans-serif;
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: clamp(17px, calc(26px * var(--cs-scale, 1)), 26px);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
@@ -106,7 +112,7 @@
   transition: background 0.2s ease;
 }
 
-.swap-card__header:hover {
+.swap-card__header:active {
   background: rgba(255, 255, 255, 0.78);
 }
 

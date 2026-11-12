@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import OptionWheel from './OptionWheel.jsx';
+import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import './ProjectsStory.css';
 
 const PROJECTS = [
@@ -107,6 +108,9 @@ const IconChevron = ({ dir }) => (
 export default function ProjectsStory({ closing, onDismiss }) {
   const wheelRef = useRef(null);
   const [selected, setSelected] = useState(0);
+  // Must stay in sync with the 720px breakpoint in ProjectsStory.css.
+  const isCompact = useMediaQuery('(max-width: 720px)');
+  const isShort = useMediaQuery('(max-height: 520px)');
 
   const project = PROJECTS[selected] ?? PROJECTS[0];
   const atStart = selected <= 0;
@@ -161,15 +165,15 @@ export default function ProjectsStory({ closing, onDismiss }) {
             textColor="#3d4248"
             activeColor="#1a1d21"
             side="left"
-            fontSize={1.85}
-            spacing={1.42}
+            fontSize={isCompact ? 1.3 : isShort ? 1.5 : 1.85}
+            spacing={isCompact ? 1.35 : 1.42}
             curve={0.85}
             tilt={4.8}
             blur={0.55}
             fade={0.07}
             minOpacity={0.68}
             smoothing={55}
-            inset={28}
+            inset={isCompact ? 8 : 28}
             loop={false}
             draggable
             onChange={index => {

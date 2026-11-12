@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 42;
   box-sizing: border-box;
-  padding: 64px 72px;
+  padding: clamp(24px, 6vh, 64px) clamp(20px, 5vw, 72px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,13 +16,14 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 100%;
+  max-width: 1240px;
   height: min(68vh, 620px);
+  height: min(68dvh, 620px);
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
-  column-gap: 80px;
-  row-gap: 56px;
+  column-gap: clamp(32px, 6vw, 80px);
+  row-gap: clamp(24px, 5vh, 56px);
 }
 
 .about-story__lines {
@@ -387,4 +388,170 @@
   opacity: 0;
   transform: none;
   transition-delay: 0s;
+}
+
+/* Short landscape phones / small tablets: keep three columns but let the
+   grid take more of the (scarce) height. */
+@media (max-height: 560px) and (min-width: 761px) {
+  .about-story {
+    padding: 12px 24px;
+  }
+
+  .about-story__layout {
+    height: 100%;
+    row-gap: 14px;
+    column-gap: clamp(28px, 5vw, 64px);
+  }
+
+  .story-card--intro,
+  .story-card--end {
+    height: 72%;
+    min-height: 0;
+  }
+
+  .story-card--intro {
+    padding: 18px 22px;
+  }
+
+  .story-card--end {
+    padding: 14px 16px;
+  }
+
+  .story-card--mid-top,
+  .story-card--mid-bot {
+    padding: 10px 16px;
+  }
+
+  .story-school {
+    gap: 6px 8px;
+  }
+
+  .story-school__logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .story-school__name,
+  .story-school__term {
+    font-size: 14px;
+  }
+
+  .story-degree {
+    gap: 6px;
+  }
+
+  .story-degree__tracks {
+    gap: 5px;
+  }
+
+  .story-degree__badge {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .story-degree__track {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  .story-card__title {
+    font-size: 20px;
+  }
+
+  .story-card__blurb {
+    font-size: 13px;
+  }
+
+  .story-links {
+    gap: 8px 10px;
+  }
+
+  .story-link {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+/* Phones: stack the graph into one scrollable column. The connector
+   lines only make sense in the 3-column layout, so hide them here. */
+@media (max-width: 760px) {
+  .about-story {
+    display: block;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px))
+      calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .about-story__layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    height: auto;
+    min-height: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .about-story__lines,
+  .story-dot {
+    display: none;
+  }
+
+  .story-card {
+    transform: translateY(10px);
+  }
+
+  .story-card--intro,
+  .story-card--end {
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+  }
+
+  .story-card--intro {
+    padding: 22px 20px;
+  }
+
+  .story-card--mid-top,
+  .story-card--mid-bot {
+    padding: 16px 18px;
+  }
+
+  .story-card--end {
+    padding: 16px 16px;
+  }
+
+  .story-school__logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .story-links {
+    height: auto;
+    gap: 10px;
+  }
+
+  .story-link {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .story-card__title {
+    font-size: 24px;
+  }
+
+  .story-card__blurb {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .story-links {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
 }

@@ -1,7 +1,32 @@
+import { useMemo } from 'react';
 import CardSwap, { Card } from './CardSwap.jsx';
+import { useViewportSize } from '../hooks/useMediaQuery.js';
 import './PageSwap.css';
 
 export const PAGE_TITLES = ['About', 'Projects', 'Experience'];
+
+const BASE = { width: 500, height: 400, cardDistance: 60, verticalDistance: 70 };
+
+/**
+ * Fit the fanned stack of `count` cards inside the viewport. The stack
+ * footprint is roughly (w + (count-1)*dx) by (h + (count-1)*dy), so scale
+ * the desktop geometry down uniformly until it fits with a margin.
+ */
+function fitCards(vw, vh, count) {
+  const steps = Math.max(0, count - 1);
+  const margin = Math.min(48, Math.max(20, vw * 0.06));
+  const footW = BASE.width + steps * BASE.cardDistance;
+  const footH = BASE.height + steps * BASE.verticalDistance;
+  const scale = Math.min(1, (vw - margin * 2) / footW, (vh - margin * 2) / footH);
+  const s = Math.max(0.42, scale);
+  return {
+    width: Math.round(BASE.width * s),
+    height: Math.round(BASE.height * s),
+    cardDistance: Math.round(BASE.cardDistance * s),
+    verticalDistance: Math.round(BASE.verticalDistance * s),
+    scale: s,
+  };
+}
 
 export function PageSheet({ title, closing, onBack }) {
   return (
@@ -24,6 +49,9 @@ export default function PageSwap({
   onDismiss,
   onSelect,
 }) {
+  const { width: vw, height: vh } = useViewportSize();
+  const geo = useMemo(() => fitCards(vw, vh, titles.length), [vw, vh, titles.length]);
+
   return (
     <div
       className={`page-swap${closing ? ' is-out' : ''}${covered ? ' is-covered' : ''}`}
@@ -33,12 +61,17 @@ export default function PageSwap({
       <div
         className="page-swap__stage"
         onClick={e => e.stopPropagation()}
+        style={{
+          '--cs-dx': `${geo.cardDistance}px`,
+          '--cs-dy': `${geo.verticalDistance}px`,
+          '--cs-scale': geo.scale,
+        }}
       >
         <CardSwap
-          width={500}
-          height={400}
-          cardDistance={60}
-          verticalDistance={70}
+          width={geo.width}
+          height={geo.height}
+          cardDistance={geo.cardDistance}
+          verticalDistance={geo.verticalDistance}
           autoPlay={false}
           swapSignal={swapSignal}
           swapIndex={swapIndex}

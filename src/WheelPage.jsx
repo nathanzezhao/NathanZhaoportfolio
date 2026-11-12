@@ -6,9 +6,11 @@ import AboutStory from './components/AboutStory.jsx';
 import ProjectsStory from './components/ProjectsStory.jsx';
 import ExperienceStory from './components/ExperienceStory.jsx';
 import PageSwap, { PAGE_TITLES, PageSheet } from './components/PageSwap.jsx';
+import { useMediaQuery } from './hooks/useMediaQuery.js';
 import './WheelPage.css';
 
 export default function App() {
+  const isTouch = useMediaQuery('(pointer: coarse)');
   const [showFolder, setShowFolder] = useState(true);
   const [showSwap, setShowSwap] = useState(false);
   const [swapClosing, setSwapClosing] = useState(false);
@@ -133,7 +135,7 @@ export default function App() {
         grayscale={false}
         trigger="both"
         clickStrength={2}
-        quality="high"
+        quality={isTouch ? 'medium' : 'high'}
         style={{
           position: 'absolute',
           inset: 0,

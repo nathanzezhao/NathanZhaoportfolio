@@ -23,14 +23,6 @@
   -webkit-backface-visibility: hidden;
 }
 
-@media (max-width: 768px) {
-  .card-swap-container {
-    transform: scale(0.75) translate(25%, 25%);
-  }
-}
-
-@media (max-width: 480px) {
-  .card-swap-container {
-    transform: scale(0.55) translate(25%, 25%);
-  }
-}
+/* Responsive sizing is handled by the parent passing viewport-fitted
+   width/height/distances (see PageSwap.jsx), not by CSS scaling, so the
+   tap targets stay the size they look. */

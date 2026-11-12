@@ -19,6 +19,14 @@
   filter: blur(18px) saturate(0.95);
 }
 
+/* Large-radius blurs over two full-screen canvases are expensive on mobile GPUs. */
+@media (max-width: 760px), (pointer: coarse) {
+  .is-scene-blurred .molten-bg,
+  .is-scene-blurred .ripple-distortion {
+    filter: blur(10px) saturate(0.95);
+  }
+}
+
 .folder-overlay {
   position: absolute;
   inset: 0;
@@ -45,10 +53,33 @@
   align-items: center;
   justify-content: center;
   pointer-events: auto;
+  /* Folder artwork is a fixed 340x272 box; scale the whole stage so it
+     always fits with breathing room on small / short screens. */
+  --stage-scale: 1;
+  transform: scale(var(--stage-scale));
+  transform-origin: center center;
   --ripple-sx: 0px;
   --ripple-sy: 0px;
   --ripple-skew: 0deg;
   --ripple-spread: 1;
+}
+
+@media (max-width: 560px), (max-height: 600px) {
+  .folder-stage {
+    --stage-scale: 0.82;
+  }
+}
+
+@media (max-width: 420px), (max-height: 500px) {
+  .folder-stage {
+    --stage-scale: 0.7;
+  }
+}
+
+@media (max-width: 340px), (max-height: 400px) {
+  .folder-stage {
+    --stage-scale: 0.58;
+  }
 }
 
 .folder-shadow {

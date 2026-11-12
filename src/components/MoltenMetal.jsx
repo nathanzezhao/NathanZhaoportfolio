@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
+import { getRenderDpr } from '../lib/renderDpr.js';
 import './MoltenMetal.css';
 
 const hexToRgb = hex => {
@@ -129,14 +130,26 @@ const MoltenMetal = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
-      webgl: 2,
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      preserveDrawingBuffer: true,
-      dpr: Math.min(window.devicePixelRatio || 1, 2)
-    });
+    let renderer;
+    try {
+      renderer = new Renderer({
+        webgl: 2,
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        preserveDrawingBuffer: true,
+        dpr: getRenderDpr(2)
+      });
+    } catch {
+      renderer = null;
+    }
+
+    // The shader is GLSL ES 3.00, so without a WebGL2 context (old Android
+    // WebViews, some locked-down desktops) fall back to the CSS gradient.
+    if (!renderer || !renderer.isWebgl2 || !renderer.gl) {
+      container.classList.add('is-fallback');
+      return () => container.classList.remove('is-fallback');
+    }
 
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);

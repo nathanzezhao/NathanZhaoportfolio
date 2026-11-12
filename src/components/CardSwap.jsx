@@ -77,7 +77,13 @@ const CardSwap = ({
 
   useEffect(() => {
     const total = refs.length;
-    refs.forEach((r, i) => placeNow(r.current, makeSlot(i, cardDistance, verticalDistance, total), skewAmount));
+    // Re-lay out from the current stacking order (not the original child
+    // order) so a resize / rotation mid-session keeps the cards where
+    // the user left them.
+    order.current.forEach((cardIdx, slotIdx) => {
+      const el = refs[cardIdx]?.current;
+      if (el) placeNow(el, makeSlot(slotIdx, cardDistance, verticalDistance, total), skewAmount);
+    });
 
     const swap = cardIndex => {
       if (order.current.length < 2) return;

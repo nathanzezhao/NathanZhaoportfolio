@@ -11,20 +11,24 @@
   cursor: pointer;
 }
 
-.folder:not(.folder--click):hover {
-  transform: translateY(-8px);
-}
+/* Hover previews only where a real hover exists; on touch screens they
+   would latch on after the first tap. */
+@media (hover: hover) and (pointer: fine) {
+  .folder:not(.folder--click):hover {
+    transform: translateY(-8px);
+  }
 
-.folder:not(.folder--click):hover .paper {
-  transform: translate(-50%, -18%);
-}
+  .folder:not(.folder--click):hover .paper {
+    transform: translate(-50%, -18%);
+  }
 
-.folder:not(.folder--click):hover .folder__front {
-  transform: skew(15deg) scaleY(0.6);
-}
+  .folder:not(.folder--click):hover .folder__front {
+    transform: skew(15deg) scaleY(0.6);
+  }
 
-.folder:not(.folder--click):hover .right {
-  transform: skew(-15deg) scaleY(0.6);
+  .folder:not(.folder--click):hover .right {
+    transform: skew(-15deg) scaleY(0.6);
+  }
 }
 
 .folder.open {
