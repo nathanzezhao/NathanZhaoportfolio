@@ -1,10 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './ExperienceStory.css';
 
 const SECTIONS = [
   {
     label: 'Technical',
     roles: [
+      {
+        dates: 'Winter 2027',
+        title: 'Incoming Full-Stack Engineering Intern',
+        company: 'Chexy',
+        bullets: [
+          'Matched for Winter 2027 term; focusing on Full-Stack development within the Growth team.',
+        ],
+      },
       {
         
         dates: 'May 2026 — Aug 2026',
@@ -63,16 +71,40 @@ const SECTIONS = [
 ];
 
 function RoleItem({ role }) {
+  const itemRef = useRef(null);
   const hasBullets = role.bullets.length > 0;
   // Hover reveals the bullets on desktop; on touch (and keyboard) the
   // whole row toggles them instead.
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const item = itemRef.current;
+    if (!item || !hasBullets) return;
+    const panel = item.closest('.experience-tab');
+    if (!panel) return;
+
+    // Opening a row at the bottom grows past the card. Follow that growth
+    // and slide the earlier roles up so the new bullets stay on screen.
+    const keepInView = () => {
+      const expanded = item.classList.contains('is-open') || item.matches(':hover');
+      if (!expanded) return;
+      const itemRect = item.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      const overflow = itemRect.bottom - panelRect.bottom + 22;
+      if (overflow > 1) panel.scrollTop += overflow;
+    };
+
+    const observer = new ResizeObserver(keepInView);
+    observer.observe(item);
+    return () => observer.disconnect();
+  }, [hasBullets]);
   const toggle = () => {
     if (hasBullets) setOpen(v => !v);
   };
 
   return (
     <li
+      ref={itemRef}
       className={`experience-item${open ? ' is-open' : ''}`}
       tabIndex={hasBullets ? 0 : undefined}
       role={hasBullets ? 'button' : undefined}
